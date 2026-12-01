@@ -58,6 +58,8 @@ public class FASTAReader {
 		int numRead = 0;
 		String line;
 		while ((line = fid.readLine()) != null) {
+			if(line.startsWith(">"))
+				continue;
 			// Put every character in upper case
 			line = line.toUpperCase();
 			numRead = line.length();
