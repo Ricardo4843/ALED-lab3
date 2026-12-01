@@ -112,6 +112,18 @@ public class FASTAReader {
 	}
 
 	/*
+	 * Helper method that checks if a base of the pattern matches a base of the
+	 * data array. The base "N" in the data array represents an unknown nucleotide,
+	 * so it matches any of the other four bases.
+	 * 
+	 * Returns true if both bases are the same or the base in the data array is an
+	 * "N"; false otherwise.
+	 */
+	private boolean sameBase(byte patternBase, byte contentBase) {
+		return patternBase == contentBase || contentBase == 'N';
+	}
+	
+	/*
 	 * Helper method that checks if a pattern appears at a specific position in the
 	 * data array. It checks every byte of the pattern one by one. If the pattern
 	 * length would need to access a position after the valid bytes of the array, it
@@ -126,7 +138,7 @@ public class FASTAReader {
 		}
 		boolean match = true;
 		for (int i = 0; i < pattern.length; i++) {
-			if (pattern[i] != content[position + i]) {
+			if (!sameBase(pattern[i], content[position + i])) {
 				match = false;
 			}
 		}
@@ -142,7 +154,7 @@ public class FASTAReader {
 			throw new FASTAException("Pattern goes beyond the end of the file.");
 		}
 		for (int i = 0; i < pattern.length; i++) {
-			if(pattern[i] != content[position + i]){
+			if(!sameBase(pattern[i], content[position + i])){
 				return false;
 			}
 		}
@@ -163,7 +175,7 @@ public class FASTAReader {
 	    }
 		int errors = 0;
 		for (int i = 0; i<pattern.length; i++){
-			if (pattern[i] != content[position + i]){
+			if (!sameBase(pattern[i], content[position + i])){
 				errors += 1;
 			}
 		}
